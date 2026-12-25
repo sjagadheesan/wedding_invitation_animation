@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-ivory: #faf6ef;
+    --color-warm-cream: #f4ece0;
+    --color-lavender: #e6e0ee;
+    --color-lavender-deep: #5a4b6b;
+    --color-champagne-gold: #d4af37;
+    --color-rose-gold: #c98a7b;
+    --color-blush-pink: #f3cbd3;
+    --color-deep-burgundy: #4a1c2d;
+    --color-marigold: #e59a2d;
+    --color-ink: #2c1820;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #1c1018;
+    color: var(--color-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-calligraphy {
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+}
+
+.font-serif-elegant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Shimmering gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #8c6218 0%, #d4af37 45%, #f5df96 65%, #9d711e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Royal scroll parchment surface */
+.parchment-card {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 251, 244, 0.96) 0%, rgba(244, 232, 214, 0.94) 100%);
+  box-shadow:
+    0 20px 50px rgba(42, 18, 28, 0.25),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.45),
+    inset 0 0 28px rgba(212, 175, 55, 0.12);
+}
+
+/* Subtle floating animation for decorative accents */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
