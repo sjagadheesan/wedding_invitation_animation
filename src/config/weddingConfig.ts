@@ -39,7 +39,7 @@ export interface SceneTiming {
 
 export const weddingConfig = {
   bride: {
-    name: 'K. Teyashree',
+    name: 'K. Jeyashree',
     qualification: 'B.E',
     organization: 'HI Tech Calibration Service Pvt Ltd, Chennai',
   } satisfies PersonInfo,
@@ -113,7 +113,7 @@ export const weddingConfig = {
     targetIso: '2027-02-10T09:00:00+05:30',
     timezone: 'Asia/Kolkata',
     completedMessage:
-      'With joyous hearts, K. Teyashree & S. Balakrishnan are now united in marriage. Thank you for your blessings!',
+      'With joyous hearts, K. Jeyashree & S. Balakrishnan are now united in marriage. Thank you for your blessings!',
   },
 
   audio: {
