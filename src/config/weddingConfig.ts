@@ -84,9 +84,7 @@ export const weddingConfig = {
     time: '7:00 PM to 10:30 PM',
     venue: 'Raja Mahal',
     location: 'Thisaiyanvilai, Idaiyankudi Main Road',
-    provisional: true,
-    provisionalNote:
-      'Provisional schedule: currently mirrors the wedding ceremony details and awaits final confirmation.',
+    provisional: false,
   } satisfies EventInfo,
 
   wording: {

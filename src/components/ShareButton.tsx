@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Check, Share2 } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
@@ -7,36 +6,31 @@ export const ShareButton: React.FC = () => {
   const [sharedFeedback, setSharedFeedback] = useState(false);
 
   const handleShare = async () => {
-    const url = window.location.origin + window.location.pathname;
-
+    const url = typeof window !== 'undefined' ? window.location.href : '';
     const shareText = [
       `Wedding Invitation: ${weddingConfig.bride.name} and ${weddingConfig.groom.name}`,
       `Date: ${weddingConfig.wedding.date}`,
       `Time: ${weddingConfig.wedding.time}`,
       `Venue: ${weddingConfig.wedding.venue}, ${weddingConfig.wedding.location}`,
+      `Open Invitation: ${url}`,
     ].join('\n');
 
-    if (navigator.share) {
+    if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
           title: `${weddingConfig.bride.name} & ${weddingConfig.groom.name} | Wedding Invitation`,
           text: shareText,
-          url: url,
+          url,
         });
-
         setSharedFeedback(true);
         window.setTimeout(() => setSharedFeedback(false), 2500);
         return;
-      } catch (error) {
-        if (error instanceof Error && error.name === 'AbortError') {
-          return;
-        }
+      } catch {
+        // User cancelled or Web Share unavailable — fall back to WhatsApp
       }
     }
 
-    const whatsappMessage = `${shareText}\nOpen Invitation: ${url}`;
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
-
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Clock, Info, MapPin, RotateCcw, Sparkles } from 'lucide-react';
+import { Calendar, Clock, MapPin, RotateCcw, Sparkles } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { Countdown } from './Countdown';
 import { ShareButton } from './ShareButton';
@@ -119,19 +119,12 @@ export const EventDetails: React.FC<EventDetailsProps> = ({ onReplay }) => {
           </div>
         </article>
 
-        {/* Reception Event (Configurable, Provisional) */}
+        {/* Reception Event */}
         <article className="flex flex-col justify-between rounded-3xl border border-amber-500/40 bg-[#faf6ef] p-6 shadow-lg">
           <div>
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[#30235a]">
-                <Sparkles className="h-4 w-4 text-amber-600" />
-                <h3 className="font-display text-lg font-semibold">{reception.title}</h3>
-              </div>
-              {reception.provisional && (
-                <span className="rounded-full border border-amber-400/70 bg-amber-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-900">
-                  Provisional
-                </span>
-              )}
+            <div className="flex items-center gap-2 text-[#30235a]">
+              <Sparkles className="h-4 w-4 text-amber-600" />
+              <h3 className="font-display text-lg font-semibold">{reception.title}</h3>
             </div>
 
             <div className="mt-4 space-y-2.5 text-sm text-[#3f1f2c]">
@@ -151,13 +144,6 @@ export const EventDetails: React.FC<EventDetailsProps> = ({ onReplay }) => {
                 </div>
               </div>
             </div>
-
-            {reception.provisional && reception.provisionalNote && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-300/60 bg-amber-50/90 p-2.5 text-[11px] leading-snug text-amber-950">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
-                <span>{reception.provisionalNote}</span>
-              </div>
-            )}
           </div>
 
           <div className="mt-5">
