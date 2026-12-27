@@ -103,7 +103,8 @@ export const PalaceDoors: React.FC<PalaceDoorsProps> = ({ isIdle, isOpening, onO
               {weddingConfig.wording.openingSubtitle}
             </p>
             <h1 className="font-calligraphy text-3xl sm:text-4xl text-amber-50 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-              {weddingConfig.bride.name} &amp; {weddingConfig.groom.name}
+              <span className="whitespace-nowrap">{weddingConfig.bride.name}</span> &amp;{' '}
+              <span className="whitespace-nowrap">{weddingConfig.groom.name}</span>
             </h1>
             <p className="font-serif-elegant text-sm text-amber-100/90 tracking-wide">
               {weddingConfig.wedding.date}
