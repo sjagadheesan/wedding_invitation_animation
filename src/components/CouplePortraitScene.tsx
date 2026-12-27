@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import foreverFloralArchImg from '../assets/illustrations/forever-floral-arch.png';
+import foreverFloralArchImg from '../assets/illustrations/webp/forever-floral-arch.webp';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 

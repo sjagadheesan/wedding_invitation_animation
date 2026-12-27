@@ -68,7 +68,7 @@ export const weddingConfig = {
   wedding: {
     title: 'Wedding Ceremony',
     date: 'Wednesday, 10 February 2027',
-    time: '7:00 AM to 10:30 AM',
+    time: '9:00 AM to 10:30 AM',
     venue: 'Raja Mahal',
     location: 'Thisaiyanvilai, Idaiyankudi Main Road',
   } satisfies EventInfo,
@@ -81,7 +81,7 @@ export const weddingConfig = {
   reception: {
     title: 'Grand Reception',
     date: 'Wednesday, 10 February 2027',
-    time: '9:00 AM to 10:30 AM',
+    time: '7:00 PM to 10:30 PM',
     venue: 'Raja Mahal',
     location: 'Thisaiyanvilai, Idaiyankudi Main Road',
     provisional: true,

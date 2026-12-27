@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import ganeshaPosterImg from '../assets/illustrations/ganesha-temple-poster.png';
+import ganeshaPosterImg from '../assets/illustrations/webp/ganesha-temple-poster.webp';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 
 export const GaneshaScene: React.FC = () => {

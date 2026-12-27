@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
-import goldenTempleFamilyImg from '../assets/illustrations/golden-temple-family.png';
+import goldenTempleFamilyImg from '../assets/illustrations/webp/golden-temple-family.webp';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 import { ReplayInvitationButton } from './family/ReplayInvitationButton';

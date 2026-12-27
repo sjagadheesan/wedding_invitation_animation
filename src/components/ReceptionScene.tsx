@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
-import tamilReceptionImg from '../assets/illustrations/tamil-reception-stage.png';
+import tamilReceptionImg from '../assets/illustrations/webp/tamil-reception-stage.webp';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 

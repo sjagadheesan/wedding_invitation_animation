@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
-import maroonGoldWeddingImg from '../assets/illustrations/maroon-gold-wedding.png';
+import maroonGoldWeddingImg from '../assets/illustrations/webp/maroon-gold-wedding.webp';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 

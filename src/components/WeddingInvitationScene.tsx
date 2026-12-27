@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import archScrollImg from '../assets/illustrations/royal-arch-scroll.jpg';
-import ganeshaPosterImg from '../assets/illustrations/ganesha-temple-poster.png';
+import ganeshaPosterImg from '../assets/illustrations/webp/ganesha-temple-poster.webp';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 
