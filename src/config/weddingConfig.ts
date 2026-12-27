@@ -53,7 +53,7 @@ export const weddingConfig = {
   brideParents: {
     father: 'Mr. C. Kalaiselvan',
     fatherQualification: 'B.A',
-    fatherAffiliation: 'TamilNad Mercantile Bank Ltd',
+    fatherAffiliation: 'TamilNadu Mercantile Bank Ltd',
     mother: 'Mrs. K. Jeyanthi',
     motherQualification: 'M.A',
     location: 'Appuvilai',
@@ -68,7 +68,7 @@ export const weddingConfig = {
   wedding: {
     title: 'Wedding Ceremony',
     date: 'Wednesday, 10 February 2027',
-    time: '9:00 AM to 10:30 AM',
+    time: '7:00 AM to 10:30 AM',
     venue: 'Raja Mahal',
     location: 'Thisaiyanvilai, Idaiyankudi Main Road',
   } satisfies EventInfo,

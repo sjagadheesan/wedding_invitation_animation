@@ -1,42 +1,48 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import couplePortraitImg from '../assets/illustrations/couple-portrait.jpg';
+import foreverFloralArchImg from '../assets/illustrations/forever-floral-arch.png';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 
 export const CouplePortraitScene: React.FC = () => {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#f5eef3]">
+    <div className="relative h-full w-full overflow-hidden bg-[#2b0f18]">
+      {/* Blurred warm backdrop so full portrait fits cleanly on 9:16 */}
+      <img
+        src={foreverFloralArchImg}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl select-none"
+        draggable={false}
+      />
+
+      {/* Main Couple Portrait Beneath the Floral Arch */}
       <motion.div
-        className="h-full w-full"
-        initial={{ scale: 1.0, y: 8 }}
-        animate={{ scale: 1.08, y: -6 }}
-        transition={{ duration: 5.5, ease: 'easeOut' }}
+        className="relative z-10 flex h-full w-full items-center justify-center"
+        initial={{ scale: 1.06, opacity: 0 }}
+        animate={{ scale: 1.0, opacity: 1 }}
+        transition={{ duration: 5.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <img
-          src={couplePortraitImg}
-          alt={`${weddingConfig.bride.name} and ${weddingConfig.groom.name} portrait`}
-          className="h-full w-full object-cover object-top select-none"
+          src={foreverFloralArchImg}
+          alt={`${weddingConfig.bride.name} and ${weddingConfig.groom.name} beneath the floral arch`}
+          className="h-full w-full object-contain select-none drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
           draggable={false}
         />
       </motion.div>
 
-      <AtmosphericOverlay variant="petals" intensity="medium" />
-
-      {/* Bottom romantic name banner */}
+      {/* Soft pulsing golden lamp & arch glow */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 1.0 }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#2a121f]/88 via-[#2a121f]/45 to-transparent px-6 pb-8 pt-16 text-center"
-      >
-        <p className="font-serif-elegant text-[11px] uppercase tracking-[0.26em] text-amber-200/90">
-          Two Hearts, One Forever
-        </p>
-        <h2 className="mt-1 font-calligraphy text-3xl sm:text-4xl text-amber-50 drop-shadow">
-          {weddingConfig.bride.name} &amp; {weddingConfig.groom.name}
-        </h2>
-      </motion.div>
+        className="pointer-events-none absolute inset-0 z-20"
+        animate={{ opacity: [0.18, 0.4, 0.18] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+        style={{
+          background:
+            'radial-gradient(circle at 50% 48%, rgba(255, 224, 150, 0.22) 0%, transparent 62%)',
+        }}
+      />
+
+      <AtmosphericOverlay variant="red-roses" intensity="high" />
     </div>
   );
 };

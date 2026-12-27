@@ -1,52 +1,71 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import weddingCeremonyImg from '../assets/illustrations/wedding-ceremony.jpg';
+import React, { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import gsap from 'gsap';
+import maroonGoldWeddingImg from '../assets/illustrations/maroon-gold-wedding.png';
 import { weddingConfig } from '../config/weddingConfig';
 import { AtmosphericOverlay } from './AtmosphericOverlay';
 
 export const WeddingCeremonyScene: React.FC = () => {
-  const { wedding } = weddingConfig;
+  const { bride, groom } = weddingConfig;
+  const prefersReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !rootRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
+
+      tl.fromTo(
+        '.cer-portrait',
+        { scale: 1.06, opacity: 0 },
+        { scale: 1.0, opacity: 1, duration: 1.2, ease: 'power2.out' },
+        0,
+      );
+
+      tl.to(
+        '.cer-portrait',
+        { scale: 1.04, duration: 5.0, ease: 'sine.inOut' },
+        1.2,
+      );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#f6efe6]">
-      <motion.div
-        className="h-full w-full"
-        initial={{ scale: 1.06 }}
-        animate={{ scale: 1.0 }}
-        transition={{ duration: 6.0, ease: 'easeOut' }}
-      >
+    <div ref={rootRef} className="relative h-full w-full overflow-hidden bg-[#2b0f18]">
+      {/* Blurred warm maroon-gold backdrop */}
+      <img
+        src={maroonGoldWeddingImg}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl select-none"
+        draggable={false}
+      />
+
+      {/* Full Maroon & Gold Wedding Ceremony Invitation */}
+      <div className="cer-portrait relative z-10 flex h-full w-full items-center justify-center">
         <img
-          src={weddingCeremonyImg}
-          alt="Traditional Indian wedding ceremony mandap"
-          className="h-full w-full object-cover object-center select-none"
+          src={maroonGoldWeddingImg}
+          alt={`Wedding Ceremony invitation for ${bride.name} and ${groom.name}`}
+          className="h-full w-full object-contain select-none drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
           draggable={false}
         />
-      </motion.div>
+      </div>
 
-      <AtmosphericOverlay variant="celebration" intensity="high" />
-
-      {/* Upper Parchment Header Card (sits cleanly in the open upper ~25% of frame) */}
+      {/* Warm Pulsing Auspicious Spotlight */}
       <motion.div
-        initial={{ opacity: 0, y: -14, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ delay: 0.45, duration: 0.9, ease: 'easeOut' }}
-        className="absolute inset-x-0 top-5 z-30 flex justify-center px-5"
-      >
-        <div className="parchment-card w-full max-w-[310px] rounded-2xl border border-amber-500/45 px-4 py-3 text-center">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.26em] text-[#7a1e38]">
-            {wedding.title}
-          </p>
-          <div className="mx-auto my-1.5 h-px w-20 bg-gradient-to-r from-transparent via-amber-600/60 to-transparent" />
-          <p className="font-serif-elegant text-sm sm:text-base font-semibold text-[#2d1620]">
-            {wedding.date}
-          </p>
-          <p className="text-xs font-medium text-[#6b3446]">{wedding.time}</p>
-          <p className="mt-1 font-display text-xs font-semibold text-[#3f1c2b]">
-            {wedding.venue}
-          </p>
-          <p className="text-[11px] text-[#5e3b48]">{wedding.location}</p>
-        </div>
-      </motion.div>
+        className="pointer-events-none absolute inset-0 z-20"
+        animate={prefersReducedMotion ? undefined : { opacity: [0.18, 0.4, 0.18] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+        style={{
+          background:
+            'radial-gradient(circle at 50% 55%, rgba(255, 232, 172, 0.24) 0%, transparent 60%)',
+        }}
+      />
+
+      <AtmosphericOverlay variant="celebration" intensity="medium" />
     </div>
   );
 };

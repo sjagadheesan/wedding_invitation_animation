@@ -12,6 +12,7 @@ import { ReceptionScene } from './components/ReceptionScene';
 import { FamilyClosingScene } from './components/FamilyClosingScene';
 import { MusicControl, type MusicControlHandle } from './components/MusicControl';
 import { EventDetails } from './components/EventDetails';
+import { AtmosphericOverlay } from './components/AtmosphericOverlay';
 
 export const App: React.FC = () => {
   const timeline = useAnimationTimeline();
@@ -93,6 +94,9 @@ export const App: React.FC = () => {
             ref={stageRef}
             className="relative aspect-[9/16] w-full max-w-[420px] max-h-[82vh] overflow-hidden rounded-[28px] border-2 border-amber-400/55 bg-[#24121d] shadow-[0_25px_70px_rgba(0,0,0,0.65),0_0_40px_rgba(212,175,55,0.18)]"
           >
+            {/* Continuous End-to-End Red Rose Flower & Petal Fall */}
+            <AtmosphericOverlay variant="red-roses" intensity="medium" />
+
             {/* Layered Scenes */}
             <AnimatePresence mode="sync">
               {(isIdle || activeSceneId === 'palace-doors') && (
@@ -111,15 +115,15 @@ export const App: React.FC = () => {
                 </motion.div>
               )}
 
-              {/* Keep Ganesha behind doors as they open, and active during Ganesha phase */}
+              {/* Keep Ganesha immediately visible behind doors as they open */}
               {(isDoorsOpening || activeSceneId === 'ganesha') && (
                 <motion.div
                   key="ganesha-layer"
                   className="absolute inset-0 z-10"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 1.0, ease: 'easeInOut' }}
+                  transition={{ duration: 0.8, ease: 'easeInOut' }}
                 >
                   <GaneshaScene />
                 </motion.div>
